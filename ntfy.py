@@ -21,6 +21,4 @@ def send_message(message, title = None, priority = None, tags = None, click = No
     requests.post(f"https://ntfy.sh/{NTFY_TOPIC}", 
     data=message.encode(encoding='utf-8'),headers=headers)
 
-
-
 send_message("This is my NTFY test from Github Actions", "Hello World!", None, "tada", "https://github.com/kpomer/github-actions-test/actions/")
