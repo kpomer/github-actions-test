@@ -1,4 +1,9 @@
+import os
+from dotenv import load_dotenv
 import requests
+
+load_dotenv() # Check for .env file and load the variable(s)
+NTFY_TOPIC = os.getenv("NTFY_TOPIC")
 
 def send_message(message, title = None, priority = None, tags = None, click = None):
 
@@ -13,9 +18,9 @@ def send_message(message, title = None, priority = None, tags = None, click = No
         if headers[key] is None:
             headers.pop(key, None)
 
-    requests.post("https://ntfy.sh/2c9566f57203e8ee39dd85f5283f34b9", 
+    requests.post(f"https://ntfy.sh/{NTFY_TOPIC}", 
     data=message.encode(encoding='utf-8'),headers=headers)
 
 
 
-send_message("Good Morning!", "Taylor Message", None, "heart", "https://www.google.com/")
+send_message("This is my NTFY test from Github Actions", "Hello World!", None, "tada", "https://github.com/kpomer/github-actions-test/actions/")
